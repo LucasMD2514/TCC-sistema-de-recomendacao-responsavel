@@ -1,0 +1,2 @@
+metodo,reamostragens,semente,nivel_confianca,usuarios,grupos,lambda_original,lambda_mitigada
+Bootstrap pareado estratificado,5000,2020,0.95,999,3,0,1

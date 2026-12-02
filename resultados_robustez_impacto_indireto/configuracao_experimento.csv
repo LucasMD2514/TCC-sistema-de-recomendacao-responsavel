@@ -1,0 +1,2 @@
+bootstrap_repeticoes,semente,nivel_confianca,catalogo,usuarios_pareados_concentracao,comparacao,observacao
+5000,2020,0.95,1000,999,lambda_1.0_menos_lambda_0.0,Bootstrap pareado por usuario. Wilcoxon bilateral para diversidade e novidade. Testes sem correcao para multiplas comparacoes.

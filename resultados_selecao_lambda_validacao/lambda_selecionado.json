@@ -1,0 +1,19 @@
+{
+    "lambda_selecionado": 1.0,
+    "criterio": "Maximizar exposicao Tail com perda relativa de NDCG@10 na validacao <= 1%",
+    "tolerancia_perda_ndcg": 0.01,
+    "ndcg_original_validacao": 0.24952286368682194,
+    "ndcg_selecionado_validacao": 0.2473282333691427,
+    "exposicao_tail_validacao": 0.1034034034034034,
+    "cobertura_validacao": 0.44,
+    "usuarios_avaliados": 999,
+    "limite_head": 0.3,
+    "topk": 10,
+    "lambdas_avaliados": [
+        0.0,
+        0.1,
+        0.3,
+        0.6,
+        1.0
+    ]
+}
