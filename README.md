@@ -44,3 +44,7 @@ Ambiente informado: Python 3.12.10, RecBole 1.2.0, SHAP 0.52.0, Fairlearn 0.14.0
 ## Citação e licença
 
 Consulte `CITATION.cff` para citar o software. A licença MIT já criada no GitHub deve ser mantida se autorizada pelos titulares dos códigos. A licença do MovieLens é independente.
+
+## Limitações do ambiente
+
+O teste `pip check` no ambiente informado identificou três conflitos de dependências (ContourPy/NumPy, SHAP/NumPy e Fairlearn/scikit-learn). O teste de importação das bibliotecas foi bem-sucedido, mas não comprova execução integral. Consulte [a validação do ambiente](docs/VALIDACAO_AMBIENTE.md).

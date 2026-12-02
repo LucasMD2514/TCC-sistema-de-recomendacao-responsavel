@@ -1,3 +1,6 @@
+# ATENÇÃO: registro de versões observadas, não ambiente instalável validado.
+# pip check identificou conflitos SHAP/NumPy, Fairlearn/scikit-learn e ContourPy/NumPy.
+# A resolução de dependências pode falhar. Consulte docs/VALIDACAO_AMBIENTE.md.
 # Dependências diretas observadas nos scripts; versões do ambiente informado.
 # Python 3.12.10; instalação limpa ainda não validada.
 --extra-index-url https://download.pytorch.org/whl/cu121
