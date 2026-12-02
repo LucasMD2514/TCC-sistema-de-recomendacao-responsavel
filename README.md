@@ -1,75 +1,44 @@
-# Algoritmos de Recomendação Responsáveis
+# Algoritmos de recomendação responsáveis
 
-### Transparência, mitigação de vieses e impacto comportamental em sistemas de recomendação no entretenimento
+**Transparência, mitigação de vieses e impacto comportamental em sistemas de recomendação no entretenimento**
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![RecBole](https://img.shields.io/badge/RecBole-Recommendation-blue?style=for-the-badge)
-![SHAP](https://img.shields.io/badge/SHAP-Explainability-orange?style=for-the-badge)
-![Fairlearn](https://img.shields.io/badge/Fairlearn-Fairness-green?style=for-the-badge)
-![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![RecBole](https://img.shields.io/badge/RecBole-Recommendation-blue) ![SHAP](https://img.shields.io/badge/SHAP-Explainability-orange) ![Fairlearn](https://img.shields.io/badge/Fairlearn-Fairness-green)
 
-## Sobre o projeto
+## Sobre
 
-Este repositório reúne os códigos-fonte e os experimentos computacionais desenvolvidos para o Trabalho de Conclusão de Curso (TCC) de Sistemas de Informação.
+Trabalho de Conclusão de Curso de Sistemas de Informação — Universidade Tiradentes (Unit), Aracaju, 2026.
 
-A pesquisa aborda a responsabilidade algorítmica em sistemas de recomendação no contexto do entretenimento, considerando aspectos de desempenho, transparência, explicabilidade e mitigação de vieses de popularidade.
+**Autores:** Lucas Machado Delgado e Carlos Gustavo Pereira Morais.
 
-O projeto busca contribuir para o desenvolvimento de sistemas de recomendação mais transparentes e responsáveis, promovendo a reprodutibilidade científica dos experimentos realizados.
+A pesquisa avalia um recomendador BPR de filmes com RecBole, explicabilidade de um modelo substituto com SHAP e disparidades entre grupos de itens e usuários com Fairlearn. A mitigação utiliza reordenação por penalização de popularidade. Os indicadores comportamentais são indiretos, obtidos offline, e não demonstram alterações reais de comportamento.
 
-## Objetivos
+## Resultados reportados no artigo
 
-- Implementar e avaliar algoritmos de recomendação.
-- Comparar o desempenho dos modelos BPR e MostPop.
-- Investigar a explicabilidade das recomendações.
-- Avaliar a fidelidade do modelo substituto utilizado pelo SHAP.
-- Identificar disparidades na exposição dos itens recomendados.
-- Avaliar estratégias de mitigação do viés de popularidade.
-- Analisar a sensibilidade dos grupos Head e Tail.
+| Métrica | BPR | MostPop |
+|---|---:|---:|
+| Precision@10 | 0,309409 | 0,229830 |
+| Recall@10 | 0,114865 | 0,082745 |
+| NDCG@10 | 0,333000 | 0,250399 |
 
-## Tecnologias e ferramentas
+Com λ = 1, a exposição Tail passou de 8,89% para 11,41%, e a cobertura de 44,00% para 47,90%. O NDCG@10 caiu para 0,328427. O modelo substituto apresentou R² de 0,739757 e sobreposição Top-10 de 0,411000. A auditoria não demonstrou redução consistente das disparidades entre grupos de usuários.
 
-| Ferramenta | Finalidade |
+Esses valores são transcritos do artigo, não resultados de uma nova execução.
+
+## Dados e execução
+
+Consulte [o guia de reprodução](docs/REPRODUCAO.md) e [as alterações de portabilidade](docs/ALTERACOES.md). Os dados originais, checkpoints e resultados brutos não estão incluídos.
+
+## Correspondência com o artigo
+
+| Tabela | Scripts principais |
 |---|---|
-| Python | Desenvolvimento dos experimentos computacionais |
-| RecBole | Treinamento e avaliação dos modelos de recomendação |
-| SHAP | Explicabilidade das previsões do modelo substituto |
-| Fairlearn | Organização e análise das métricas de equidade |
-| BPR | Recomendação personalizada |
-| MostPop | Modelo de referência baseado em popularidade |
+| 1 | `preparacao.py`, `preparar_bpr_finals.py` |
+| 2–3 | `comparar_bpr_mostpop.py` |
+| 4 | `validar_fidelidade_shap_final.py` |
+| 5 | `mitigar_vies_popularidade.py` |
+| 6 | `comparar_impacto_indireto.py` |
+| 7 | `auditar_fairlearn.py` |
 
-## Metodologia experimental
+## Citação e licença
 
-A pesquisa está organizada nas seguintes etapas:
-
-1. Preparação e tratamento do conjunto de dados.
-2. Treinamento do modelo BPR.
-3. Comparação entre BPR e MostPop.
-4. Exportação das recomendações.
-5. Aplicação do SHAP ao modelo substituto.
-6. Validação da fidelidade do modelo substituto.
-7. Análise da exposição dos itens recomendados.
-8. Mitigação do viés de popularidade.
-9. Análise de sensibilidade dos grupos Head e Tail.
-
-## Reprodutibilidade científica
-
-A disponibilização dos códigos tem como objetivo promover a transparência metodológica, permitindo que estudantes e pesquisadores consultem, analisem e reproduzam os experimentos desenvolvidos neste trabalho.
-
-As instruções de instalação, execução e configuração do ambiente experimental serão disponibilizadas neste repositório.
-
-## Informações acadêmicas
-
-- **Autor:** [Lucas Machado Delgado]
-- **Orientador:** [Carlos Gustavo Pereira Morais]
-- **Instituição:** [Unit (Universidade Tiradentes)]
-- **Curso:** Sistemas de Informação
-- **Ano:** 2026
-- **Tipo de trabalho:** Trabalho de Conclusão de Curso (TCC)
-
-## Referências e citação
-
-Caso utilize os códigos ou os resultados deste projeto em pesquisas ou trabalhos acadêmicos, solicita-se a devida referência ao trabalho original.
-
-## Licença
-
-Os códigos deste projeto estão disponibilizados sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE) para mais informações.
+Consulte `CITATION.cff` para citar o software. A licença MIT já criada no GitHub deve ser mantida se autorizada pelos titulares dos códigos. A licença do MovieLens é independente.

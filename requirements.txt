@@ -1,0 +1,11 @@
+# Dependências diretas; versões originais não fornecidas.
+# Restrições provisórias de compatibilidade, não ambiente validado.
+numpy<2
+pandas
+torch<2.6
+recbole
+shap
+fairlearn
+scikit-learn
+scipy
+matplotlib
