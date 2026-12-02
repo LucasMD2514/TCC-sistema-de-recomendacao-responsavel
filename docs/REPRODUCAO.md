@@ -2,7 +2,7 @@
 
 ## Ambiente
 
-Sugestão inicial: Python 3.10 ou 3.11, ainda não validado. No terminal, na raiz do projeto:
+Ambiente informado: Windows, Python 3.12.10 e PyTorch 2.5.1+cu121. No terminal, na raiz do projeto:
 
 ```powershell
 python -m venv .venv
@@ -10,7 +10,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Em Linux/macOS, use `source .venv/bin/activate`. As versões originais não foram fornecidas; recupere-as no ambiente original com `python -m pip freeze > requirements-original.txt` e `python --version`. As restrições NumPy e PyTorch são provisórias. Use somente checkpoints confiáveis, pois o carregamento pode desserializar objetos Python.
+Em Linux/macOS, use `source .venv/bin/activate`. As versões observadas no ambiente virtual estão registradas em `requirements-original.txt` (saída de pip freeze); `requirements.txt` fixa as nove dependências diretas. O registro corresponde ao ambiente dos experimentos somente se ele não tiver sido alterado desde a execução. A instalação limpa ainda não foi validada. A distribuição CUDA 12.1 é a observada, embora o treinamento documentado use CPU. Para instalar a lista completa, use `python -m pip install --extra-index-url https://download.pytorch.org/whl/cu121 -r requirements-original.txt`. Execute `python -m pip check` para identificar incompatibilidades; se houver conflitos, registre-os antes de alterar versões. Use somente checkpoints confiáveis, pois o carregamento pode desserializar objetos Python.
 
 ## Dados
 
@@ -43,4 +43,4 @@ Após treinar, verifique `saved/`. Se houver vários checkpoints, escolha explic
 
 A preparação deve produzir 646.985 avaliações e 269.711 interações positivas (999 usuários e 1.000 filmes), conforme o artigo. Confira antes de avançar. O treinamento usa semente 2020, CPU, 10 épocas, embeddings 64 e divisão 80/10/10.
 
-Os scripts criam pastas `resultados_*`. Compare os CSVs com os resultados originais antes de afirmar reprodução. O `.gitignore` exclui saídas por padrão; publique apenas resultados agregados revisados e autorizados, ajustando regras específicas se necessário.
+Os scripts criam pastas `resultados_*`. Compare os CSVs com os resultados originais antes de afirmar reprodução. As pastas de resultados agregados publicadas permanecem versionadas. Evite publicar novas saídas individuais ou dados brutos sem revisão e autorização.

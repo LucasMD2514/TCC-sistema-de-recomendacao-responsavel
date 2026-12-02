@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dados e artefatos locais do TCC
+/ratings.csv
+/movies.csv
+/ml-32m/
+/dataset/
+/saved/
+/log/
+/log_tensorboard/
+*.pth
+*.pt
+*.ckpt
+*.pkl
+*.pickle
+# Resultados agregados publicados permanecem versionados.

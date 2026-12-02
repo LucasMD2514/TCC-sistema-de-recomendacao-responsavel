@@ -26,7 +26,9 @@ Esses valores são transcritos do artigo, não resultados de uma nova execução
 
 ## Dados e execução
 
-Consulte [o guia de reprodução](docs/REPRODUCAO.md) e [as alterações de portabilidade](docs/ALTERACOES.md). Os dados originais, checkpoints e resultados brutos não estão incluídos.
+Consulte [o guia de reprodução](docs/REPRODUCAO.md) e [as alterações de portabilidade](docs/ALTERACOES.md). Os dados originais, checkpoints e resultados brutos não estão incluídos. As 11 pastas `resultados_*` disponibilizam resultados experimentais selecionados e agregados.
+
+Ambiente informado: Python 3.12.10, RecBole 1.2.0, SHAP 0.52.0, Fairlearn 0.14.0 e PyTorch 2.5.1+cu121. Consulte `requirements.txt` para dependências diretas e `requirements-original.txt` para o registro completo do ambiente virtual. A instalação limpa e a reprodução integral ainda não foram validadas.
 
 ## Correspondência com o artigo
 
